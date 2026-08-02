@@ -1,4 +1,4 @@
-# Second Brain (מוח שני)
+# Second Brain
 
 Personal AI-operated knowledge base. All state lives in markdown files that Claude reads, writes, and maintains. The vault is both the knowledge base AND the operating system.
 
