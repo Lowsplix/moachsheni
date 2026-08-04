@@ -6,13 +6,14 @@ The goal: you and your agent know exactly the same things. That's what lets it w
 
 ## What's inside
 
-A folder structure that matches how a business actually works, plus three automations (skills) that keep it alive:
+A folder structure that matches how a business actually works, plus four automations (skills) that keep it alive:
 
 | Skill | When it runs | What it does |
 |---|---|---|
 | `/daily-ops` | every morning | Sweeps all your communication channels (email, WhatsApp, calendar, meeting transcripts) and turns what it finds into tasks: proposals to send, invoices, follow-ups |
 | `/optimize` | weekly | Keeps the vault clean: no duplicates, no files in the wrong folder, no notes missing frontmatter |
 | `/dream` | every night | Reviews the day's raw activity log and moves the important points into the main MEMORY file, keeps it organized and small. Yes, a dreaming agent |
+| `/email-connect` | once, then when it breaks | Connects your mailboxes so `/daily-ops` has something to read. Handles several inboxes on one machine, and tells you which one is broken when the connection dies |
 
 ## Setup
 
@@ -34,6 +35,8 @@ First steps:
 
 `/daily-ops` uses whatever access exists in your environment: MCP connectors (Gmail, Calendar, WhatsApp) or CLI tools. No connection? It simply reports that channel as unavailable. Start with email and calendar, add more over time.
 
+For email there is a skill: run `/email-connect`. It wires one or more Google accounts in through the [gws CLI](https://github.com/google/google-workspace-cli), each mailbox in its own slot, so a personal address and a work address can live on the same machine. It also diagnoses the connection when it breaks, including the trap that silently kills Google automations every 7 days.
+
 ## Scheduling
 
 Run manually, or schedule. Example with cron:
@@ -53,7 +56,7 @@ Run manually, or schedule. Example with cron:
 moachsheni/
 ├── CLAUDE.md              # The vault's constitution: routing, rules, memory system
 ├── MEMORY.md              # Curated memory. Written only by /dream
-├── .claude/skills/        # The three automations
+├── .claude/skills/        # The four automations
 ├── Context/               # Who you are and what the business is
 ├── Projects/              # One folder per project
 ├── Intelligence/          # Meetings, decisions, market research
