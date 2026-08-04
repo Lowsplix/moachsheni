@@ -59,17 +59,9 @@ If Google asks to verify your identity with a passkey, Touch ID, or a phone prom
 
 ## When email suddenly stops working
 
-Run `./gws-accounts.sh check all` first.
+That is `/gws-reauth`. It owns diagnosis and repair: which mailbox is broken, whether the fix is headless or needs a browser, and the OAuth setting that silently kills Google automations every 7 days.
 
-| Result | Meaning | Do this |
-| --- | --- | --- |
-| `OK` | Working | Nothing. The problem is elsewhere |
-| `WRONG` | That folder is logged into a different address than the list expects, usually the wrong account was picked during login | `start` that slug again, pick the right address |
-| `FAIL` | No token, or Google rejected it | `start` that slug again |
-
-Almost always there is nothing to do. gws renews its short-lived access token from a stored refresh token automatically, headless, no prompt. An interactive login is only needed when the refresh token itself dies.
-
-Refresh tokens die from three things: access was revoked, the account sat unused for about six months, or the OAuth consent screen is still in **Testing** mode. That last one catches everybody: in Testing mode Google expires refresh tokens after **7 days**, so the automation breaks every week and you blame the tool. Publish the consent screen once and it stops. `references/oauth-setup.md` explains it.
+Quick version: run `./gws-accounts.sh check all`. If everything says `OK`, the failure is elsewhere. Anything else, use `/gws-reauth`.
 
 ## Hard rules
 

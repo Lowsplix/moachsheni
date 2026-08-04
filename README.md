@@ -6,14 +6,15 @@ The goal: you and your agent know exactly the same things. That's what lets it w
 
 ## What's inside
 
-A folder structure that matches how a business actually works, plus four automations (skills) that keep it alive:
+A folder structure that matches how a business actually works, plus five automations (skills) that keep it alive:
 
 | Skill | When it runs | What it does |
 |---|---|---|
 | `/daily-ops` | every morning | Sweeps all your communication channels (email, WhatsApp, calendar, meeting transcripts) and turns what it finds into tasks: proposals to send, invoices, follow-ups |
 | `/optimize` | weekly | Keeps the vault clean: no duplicates, no files in the wrong folder, no notes missing frontmatter |
 | `/dream` | every night | Reviews the day's raw activity log and moves the important points into the main MEMORY file, keeps it organized and small. Yes, a dreaming agent |
-| `/email-connect` | once, then when it breaks | Connects your mailboxes so `/daily-ops` has something to read. Handles several inboxes on one machine, and tells you which one is broken when the connection dies |
+| `/email-connect` | once per mailbox | Connects your inboxes so `/daily-ops` has something to read. Several Google accounts on one machine, each in its own slot |
+| `/gws-reauth` | the day Google stops working | Diagnoses which mailbox died and why, then walks the re-login. Most "broken" tokens need no browser at all. Includes the OAuth setting that silently breaks Google automations every 7 days |
 
 ## Setup
 
@@ -35,7 +36,9 @@ First steps:
 
 `/daily-ops` uses whatever access exists in your environment: MCP connectors (Gmail, Calendar, WhatsApp) or CLI tools. No connection? It simply reports that channel as unavailable. Start with email and calendar, add more over time.
 
-For email there is a skill: run `/email-connect`. It wires one or more Google accounts in through the [gws CLI](https://github.com/google/google-workspace-cli), each mailbox in its own slot, so a personal address and a work address can live on the same machine. It also diagnoses the connection when it breaks, including the trap that silently kills Google automations every 7 days.
+For email there are two skills. `/email-connect` wires one or more Google accounts in through the [gws CLI](https://github.com/google/google-workspace-cli), each mailbox in its own slot, so a personal address and a work address live on the same machine.
+
+`/gws-reauth` is the one that matters six months in. Every scheduled agent that touches Google eventually stops working, and the failure is silent: the morning sweep just quietly reports no email. It tells you which mailbox died, whether the fix is headless (usually) or needs a browser (rarely), and refuses to bypass a passkey prompt on your behalf. It also documents the trap almost everyone hits: an OAuth consent screen left in Testing mode expires its refresh tokens every 7 days, so the automation breaks weekly and the CLI takes the blame.
 
 ## Scheduling
 
@@ -56,7 +59,7 @@ Run manually, or schedule. Example with cron:
 moachsheni/
 ├── CLAUDE.md              # The vault's constitution: routing, rules, memory system
 ├── MEMORY.md              # Curated memory. Written only by /dream
-├── .claude/skills/        # The four automations
+├── .claude/skills/        # The five automations
 ├── Context/               # Who you are and what the business is
 ├── Projects/              # One folder per project
 ├── Intelligence/          # Meetings, decisions, market research
